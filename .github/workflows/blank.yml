@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<title>ลิงเผือกและลิเติ้ลโทนี้</title>
+<style>
+body {
+    font-family: Arial, sans-serif;
+    background-color: #6f7396;
+    color: #000000;
+    margin:0;
+    padding:0;
+    text-align: center;
+}
+
+/* ปุ่มเมนู */
+.menu-btn {
+    padding: 8px 14px;
+    background: #007bff;
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    margin: 20px auto;
+}
+.menu-btn:hover {
+    background: #0056b3;
+}
+
+/* ปุ่มแบบไอคอน (ไม่มีพื้นหลัง) */
+.icon-menu-btn {
+    background:none;
+    border:none;
+    box-shadow:none;
+    cursor:pointer;
+    margin: 20px auto;
+}
+.icon-menu-btn img {
+    width:20px;
+    height:20px;
+    margin:0 2px;
+}
+
+/* เมนูแบบเล็ก */
+.menu-panel {
+    position: fixed;
+    bottom: -100%;  
+    left: 50%;
+    transform: translateX(-50%);
+    width: 400px;       
+    background: #f5f5f5;
+    border-top-left-radius: 15px;
+    border-top-right-radius: 15px;
+    box-shadow: 0 -3px 10px rgba(0,0,0,0.3);
+    padding: 15px;
+    transition: bottom 0.4s ease-in-out;
+    max-height: 80vh;
+    overflow-y: auto;
+}
+.menu-panel.active {
+    bottom: 0; 
+}
+
+/* ปุ่ม Toggle */
+.toggle {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin: 8px 0;
+    padding: 8px;
+    background-color: #ebd408;
+    border-radius: 8px;
+    cursor: pointer;
+    font-size: 14px;
+}
+.toggle input { display: none; }
+.switch {
+    width: 40px;
+    height: 20px;
+    background-color: #f00707;
+    border-radius: 12px;
+    position: relative;
+    transition: 0.3s;
+}
+.switch::after {
+    content: '';
+    width: 18px;
+    height: 18px;
+    background-color: #000000;
+    border-radius: 50%;
+    position: absolute;
+    top: 1px;
+    left: 1px;
+    transition: 0.3s;
+}
+input:checked + .switch {
+    background-color: #4caf50;
+}
+input:checked + .switch::after {
+    transform: translateX(20px);
+}
+
+#status {
+    margin-top:10px;
+    text-align:center;
+    font-size:12px;
+    color:#ee0f0f;
+}
+
+/* สไตล์ slider */
+.slider-container {
+    width: 250px;
+    margin: 15px auto;
+}
+label.slider-label {
+    display: block;
+    margin-bottom: 6px;
+    font-size: 14px;
+    text-align: center;
+}
+input[type="range"] {
+    width: 100%;
+    height: 5px;
+    -webkit-appearance: none;
+    background: #b60000;
+    border-radius: 3px;
+    outline: none;
+}
+input[type="range"]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    width: 16px;
+    height: 16px;
+    background: #fff;
+    border-radius: 50%;
+    cursor: pointer;
+    border: 2px solid #b60000;
+}
+#valueFov, #valueAim {
+    font-weight: bold;
+    margin-left: 4px;
+    color: #000000;
+    font-size: 14px;
+}
+</style>
+</head>
+<body>
+
+<h2>ลิงเผือกและลิเติ้ลโทนี้</h2>
+
+<!-- ปุ่มเมนูแบบรูปภาพ -->
+<button class="icon-menu-btn" onclick="toggleMenu()">
+    <img src="https://cdn-icons-png.flaticon.com/512/1828/1828778.png">
+    <img src="https://cdn-icons-png.flaticon.com/512/1828/1828778.png">
+    <img src="https://cdn-icons-png.flaticon.com/512/1828/1828778.png">
+</button>
+
+<!-- กล่องเมนูเล็ก -->
+<div id="menuPanel" class="menu-panel">
+    <!-- ปิดเมนู -->
+    <button class="menu-btn" onclick="toggleMenu()">✖ ปิดเมนู</button>
+
+    <label class="toggle">ดูดหัว 100%
+        <input type="checkbox" id="featureA">
+        <span class="switch"></span>
+    </label>
+    <label class="toggle">ล็อกเป้า 100%
+        <input type="checkbox" id="featureB">
+        <span class="switch"></span>
+    </label>
+    <label class="toggle">กระโดดสูง 100%
+        <input type="checkbox" id="featureC">
+        <span class="switch"></span>
+    </label>
+    <label class="toggle">วิ่งเร็ว 100%
+        <input type="checkbox" id="featureD">
+        <span class="switch"></span>
+    </label>
+    <label class="toggle">มองทะลุ 100%
+        <input type="checkbox" id="featureE">
+        <span class="switch"></span>
+    </label>
+    <label class="toggle">กันโดนแบบ
+        <input type="checkbox" id="featureF">
+        <span class="switch"></span>
+    </label>
+
+    <div id="status">สถานะ: พร้อมใช้งาน</div>
+
+    <!-- สไลด์ปรับค่า -->
+    <div class="slider-container">
+      <label class="slider-label">AIM POV: <span id="valueFov">10</span></label>
+      <input type="range" id="fovSlider" min="0" max="180" value="10">
+    </div>
+
+    <div class="slider-container">
+      <label class="slider-label">EPS: <span id="valueAim">100</span></label>
+      <input type="range" id="aimSlider" min="0" max="300" value="100">
+    </div>
+</div>
+
+<script>
+// เปิด-ปิดเมนู
+function toggleMenu() {
+    document.getElementById("menuPanel").classList.toggle("active");
+}
+
+// Toggle Features
+const features = [
+    {id:'featureA', name:'ดูดหัว 100%'},
+    {id:'featureB', name:'ล็อกเป้า 100%'},
+    {id:'featureC', name:'กระโดดสูง 100%'},
+    {id:'featureD', name:'วิ่งเร็ว 100%'},
+    {id:'featureE', name:'มองทะลุ 100%'},
+    {id:'featureF', name:'กันโดนแบบ'}
+];
+features.forEach(f=>{
+    const checkbox = document.getElementById(f.id);
+    checkbox.addEventListener('change', ()=>{
+        const status = document.getElementById('status');
+        status.textContent = checkbox.checked ? `${f.name} เปิดแล้ว` : `${f.name} ปิดแล้ว`;
+        setTimeout(()=>status.textContent='สถานะ: พร้อมใช้งาน',1200);
+    });
+});
+
+// Slider Scripts
+const fovSlider = document.getElementById('fovSlider');
+const aimSlider = document.getElementById('aimSlider');
+const valueFov = document.getElementById('valueFov');
+const valueAim = document.getElementById('valueAim');
+
+fovSlider.addEventListener('input', () => {
+  valueFov.textContent = fovSlider.value;
+});
+aimSlider.addEventListener('input', () => {
+  valueAim.textContent = aimSlider.value;
+});
+</script>
+
+</body>
+</html>
